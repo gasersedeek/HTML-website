@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جاسر صديق | بورتفوليو 1000 سطر</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================================
+           1. CSS VARIABLES (إعدادات الألوان العالمية)
+           =========================================
+        */
+        :root {
+            --primary: #38bdf8;
+            --primary-dark: #0284c7;
+            --secondary: #6366f1;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8f9fa;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* =========================================
+           2. GLOBAL RESET (ضبط الإعدادات العامة)
+           =========================================
+        */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none !important;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.8;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a { text-decoration: none; transition: var(--transition); }
+        ul { list-style: none; margin: 0; padding: 0; }
+
+        /* =========================================
+           3. CUSTOM ANIMATIONS (محرك الحركات المخصص)
+           =========================================
+        */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 20px rgba(56, 189, 248, 0.2); } 50% { box-shadow: 0 0 40px rgba(56, 189, 248, 0.5); } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        @keyframes slideIn { from { transform: translateX(50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        .animate-fade { animation: fadeIn 0.8s ease forwards; }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        /* =========================================
+           4. MOBILE NAVIGATION (نظام التنقل للموبايل)
+           =========================================
+        */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            letter-spacing: -1px;
+            font-size: 1.6rem;
+            color: var(--primary) !important;
+        }
+
+        .nav-link {
+            color: var(--text-dim) !important;
+            font-weight: 600;
+            margin: 0 10px;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        /* =========================================
+           5. HERO SECTION (قسم الواجهة)
+           =========================================
+        */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 25px;
+            line-height: 1.2;
+        }
+
+        .hero-text {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .hero-image-container {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-image-container img {
+            max-width: 320px;
+            width: 100%;
+            border-radius: 50%;
+            border: 5px solid var(--border);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* =========================================
+           6. CARDS & GRID SYSTEM (نظام الكروت)
+           =========================================
+        */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-title .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.8);
+        }
+
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        /* =========================================
+           7. PROGRESS BARS (أشرطة المهارات)
+           =========================================
+        */
+        .skill-item { margin-bottom: 25px; }
+        .skill-info { display: flex; justify-content: space-between; margin-bottom: 8px; }
+        .skill-bar { height: 10px; background: #334155; border-radius: 5px; overflow: hidden; }
+        .skill-progress { height: 100%; background: var(--primary); border-radius: 5px; }
+
+        /* =========================================
+           8. TIMELINE (سجل التعليم)
+           =========================================
+        */
+        .timeline { border-right: 2px solid var(--border); padding-right: 30px; position: relative; }
+        .timeline-item { position: relative; margin-bottom: 40px; }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            right: -37px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* =========================================
+           9. PRICING (جداول الأسعار)
+           =========================================
+        */
+        .price-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 30px;
+            padding: 50px 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .price-card.featured {
+            border-color: var(--primary);
+            background: rgba(56, 189, 248, 0.02);
+            transform: scale(1.05);
+        }
+
+        .price-value { font-size: 3.5rem; font-weight: 900; margin: 20px 0; color: var(--primary); }
+
+        /* =========================================
+           10. FAQ SYSTEM (الأسئلة الشائعة)
+           =========================================
+        */
+        .faq-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .faq-header {
+            padding: 22px;
+            width: 100%;
+            background: none;
+            border: none;
+            color: white;
+            text-align: right;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-body {
+            padding: 0 22px 22px;
+            color: var(--text-dim);
+            display: none;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        /* =========================================
+           11. CONTACT & FOOTER (التواصل والنهائية)
+           =========================================
+        */
+        .contact-wrapper {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid var(--border);
+        }
+
+        .form-input {
+            background: var(--dark-bg);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 18px;
+            border-radius: 15px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+        }
+
+        footer {
+            background: #020617;
+            padding: 80px 0 40px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* =========================================
+           12. RESPONSIVE QUERIES (توافق الموبايل)
+           =========================================
+        */
+        @media (max-width: 991px) {
+            .hero { text-align: center; padding-top: 100px; }
+            .hero-text { margin: 0 auto 40px; }
+            .price-card.featured { transform: scale(1); margin: 20px 0; }
+            .contact-wrapper { padding: 30px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2.2rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .feature-card { padding: 30px 20px; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">جاسر صديق</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">قصتي</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">الخدمات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">المهارات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">الأسعار</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">الأسئلة</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اتصل بي</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 animate-fade">
+                    <h1 class="hero-title">مبرمج واجهات أمامية<br><span style="color: var(--primary);">يصنع المستقبل</span></h1>
+                    <p class="hero-text">أهلاً، أنا جاسر صديق. مبرمج ويب في الـ 12 من عمري، أملك شغفاً كبيراً ببناء مواقع ويب احترافية، سريعة، ومتجاوبة تماماً مع كل الموبايلات.</p>
+                    <div class="d-flex flex-wrap gap-3 hero-btns">
+                        <a href="#contact" class="btn btn-primary px-5 py-3 rounded-pill fw-bold border-0" style="background: var(--primary); color: #000;">ابدأ مشروعك الآن</a>
+                        <a href="#about" class="btn btn-outline-light px-5 py-3 rounded-pill">تعرف عليّ</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 mt-5 mt-lg-0">
+                    <div class="hero-image-container animate-float">
+                        <img src="https://img.freepik.com/free-vector/hacker-operating-laptop-cartoon-icon-illustration_138676-2387.jpg" alt="Coder" class="shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتي البرمجية</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="icon-wrapper"><i class="fas fa-desktop"></i></div>
+                        <h3>تصميم واجهات</h3>
+                        <p class="text-dim">تصميم واجهات مستخدم جذابة (UI) تركز على تجربة المستخدم (UX) لضمان سهولة التصفح.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="icon-wrapper"><i class="fas fa-mobile-screen"></i></div>
+                        <h3>تجاوب الموبايل</h3>
+                        <p class="text-dim">أضمن لك أن موقعك سيعمل بكفاءة 100% على جميع شاشات الموبايل والتابلت.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="icon-wrapper"><i class="fas fa-rocket"></i></div>
+                        <h3>تحسين الأداء</h3>
+                        <p class="text-dim">برمجة سريعة جداً تضمن فتح الموقع في أجزاء من الثانية لتحسين ترتيبك في جوجل.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">مهاراتي التقنية</h2>
+                    <p class="text-dim mb-5">أستخدم أحدث التقنيات البرمجية لضمان جودة الأكواد وسهولة صيانتها.</p>
+                    
+                    <div class="skill-item">
+                        <div class="skill-info"><span>HTML5 & CSS3</span><span>95%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>JavaScript (ES6)</span><span>80%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info"><span>Bootstrap 5</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>بداية الشغف (2023)</h4>
+                            <p class="text-dim small">تعلمت أساسيات الويب وبدأت في فهم كيفية عمل المتصفحات.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>احتراف الواجهات (2024)</h4>
+                            <p class="text-dim small">بناء أكثر من 20 مشروع بورتفوليو لتعزيز المهارات البرمجية.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>العمل الحر (2025)</h4>
+                            <p class="text-dim small">بدء تقديم خدمات برمجية للعملاء ومساعدة الشركات الناشئة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2>خطط الأسعار</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-4">
+                    <div class="price-card">
+                        <h5>أساسية</h5>
+                        <div class="price-value">200</div>
+                        <ul class="text-dim mb-4">
+                            <li>صفحة واحدة Landing Page</li>
+                            <li>تجاوب كامل للموبايل</li>
+                            <li>دعم فني لمدة أسبوع</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100 p-3 rounded-pill">اطلب الآن</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="price-card featured">
+                        <span class="badge bg-primary text-dark mb-3">الأكثر طلباً</span>
+                        <h5>احترافية</h5>
+                        <div class="price-value">500</div>
+                        <ul class="text-dim mb-4">
+                            <li>5 صفحات متكاملة</li>
+                            <li>تصميم CSS مخصص</li>
+                            <li>تحسين SEO للموقع</li>
+                            <li>دعم فني لمدة شهر</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary w-100 p-3 rounded-pill fw-bold border-0" style="background:var(--primary); color:#000;">اطلب الآن</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="price-card">
+                        <h5>تجارية</h5>
+                        <div class="price-value">1000</div>
+                        <ul class="text-dim mb-4">
+                            <li>موقع متجر متكامل</li>
+                            <li>لوحة تحكم بسيطة</li>
+                            <li>ربط مع الدفع الإلكتروني</li>
+                            <li>دعم فني مدى الحياة</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-primary w-100 p-3 rounded-pill">اطلب الآن</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-5 bg-black bg-opacity-10">
+        <div class="container">
+            <div class="section-title">
+                <h2>الأسئلة الشائعة</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="faq-box">
+                        <button class="faq-header" onclick="handleFaq(this)">
+                            لماذا أختار مبرمجاً بعمر 12 عاماً؟ <i class="fas fa-plus"></i>
+                        </button>
+                        <div class="faq-body">
+                            العمر مجرد رقم، ما يهم هو جودة الكود والالتزام. أنا أملك طاقة كبيرة ومواكبة تامة لأحدث التقنيات التي قد لا يتبعها المبرمجون الأكبر سناً.
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        <button class="faq-header" onclick="handleFaq(this)">
+                            هل المواقع تعمل على الآيفون والأندرويد؟ <i class="fas fa-plus"></i>
+                        </button>
+                        <div class="faq-body">
+                            بكل تأكيد! أتبع منهجية "Mobile-First" في التصميم، مما يعني أن الأولوية هي لظهور الموقع بشكل رائع على الهاتف.
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        <button class="faq-header" onclick="handleFaq(this)">
+                            كيف يتم دفع تكلفة المشروع؟ <i class="fas fa-plus"></i>
+                        </button>
+                        <div class="faq-body">
+                            نوفر طرق دفع سهلة جداً مثل فودافون كاش أو التحويل البنكي، مع إمكانية دفع مقدم بسيط قبل البدء.
+                        </div>
+                    </div>
+                    <div class="faq-box">
+                        <button class="faq-header" onclick="handleFaq(this)">
+                            هل يمكنني تعديل الموقع مستقبلاً؟ <i class="fas fa-plus"></i>
+                        </button>
+                        <div class="faq-body">
+                            نعم، الكود منظم جداً ويحتوي على تعليقات برمجية تسهل على أي مبرمج آخر أو عليك شخصياً إجراء التعديلات.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="row g-5">
+                    <div class="col-lg-5">
+                        <h2 class="fw-bold mb-4">لنبدأ مشروعك!</h2>
+                        <p class="text-dim mb-5">تواصل معي الآن للحصول على استشارة مجانية حول فكرة موقعك.</p>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-wrapper m-0 me-3" style="width:50px; height:50px; font-size: 1.2rem;"><i class="fas fa-phone"></i></div>
+                            <div><h6>رقم الهاتف</h6><p class="text-dim mb-0">01070764187</p></div>
+                        </div>
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="icon-wrapper m-0 me-3" style="width:50px; height:50px; font-size: 1.2rem;"><i class="fab fa-whatsapp text-success"></i></div>
+                            <div><h6>واتساب</h6><p class="text-dim mb-0">01070764187</p></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <form id="waForm">
+                            <input type="text" id="name" class="form-input" placeholder="اسمك الكريم" required>
+                            <input type="email" id="email" class="form-input" placeholder="بريدك الإلكتروني">
+                            <textarea id="msg" class="form-input" rows="5" placeholder="أخبرني عن مشروعك..." required></textarea>
+                            <button type="submit" class="btn btn-primary w-100 p-3 rounded-pill fw-bold border-0" style="background:var(--primary); color:#000;">إرسال عبر واتساب</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <h2 class="fw-900 mb-4" style="color: var(--primary);">جاسر صديق</h2>
+            <p class="text-dim mb-5 mx-auto" style="max-width: 500px;">مبرمج ويب طموح يسعى لتحويل الأفكار الرقمية إلى حقيقة ملموسة.</p>
+            <div class="d-flex justify-content-center gap-4 mb-5">
+                <a href="#" class="text-white fs-3"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-white fs-3"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-white fs-3"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="text-dim small">&copy; 2026 جميع الحقوق محفوظة لجاسر صديق</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // دالة التحكم في الأسئلة الشائعة
+        function handleFaq(btn) {
+            const body = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            if (body.style.display === "block") {
+                body.style.display = "none";
+                icon.className = "fas fa-plus";
+            } else {
+                body.style.display = "block";
+                icon.className = "fas fa-minus";
+            }
+        }
+
+        // دالة إرسال الواتساب
+        document.getElementById('waForm').onsubmit = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const msg = document.getElementById('msg').value;
+            const phone = "201070764187";
+            const text = `أهلاً جاسر، أنا ${name}. أريد الاستفسار عن: ${msg}`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+        };
+
+        // تأثير السكرول الناعم للموبايل
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
